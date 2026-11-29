@@ -47,7 +47,7 @@ def draw_pattern(ax, AH, AV, phi_H, phi_V, title):
         arrowprops=dict(arrowstyle="->", color="#d62728", lw=1.8),
     )
 
-  # Mark starting point at t = 0
+  # Starting point at t = 0
   ax.scatter([EH[0]], [EV[0]], color="black", s=45, zorder=5, label="t = 0")
 
   ax.set_xlim(-1.3, 1.3)
@@ -55,7 +55,6 @@ def draw_pattern(ax, AH, AV, phi_H, phi_V, title):
   ax.set_aspect("equal", adjustable="box")
   ax.set_xlabel("$E_H$")
   ax.set_ylabel("$E_V$")
-  # Uses rcParams["axes.titlesize"] instead of a tiny hardcoded fontsize=10
   ax.set_title(title, pad=10)
   ax.grid(True, alpha=0.2)
 
@@ -71,7 +70,7 @@ waveplates = [
     ("QWP (δφ = -π/2)", -np.pi / 2),
 ]
 
-# Larger canvas + extra vertical spacing so two-line titles never collide
+# Canvas size
 fig, axes = plt.subplots(2, 3, figsize=(15, 10.5))
 
 for row, (in_label, AH, AV, phi_H, phi_V) in enumerate(inputs):
@@ -83,6 +82,6 @@ for row, (in_label, AH, AV, phi_H, phi_V) in enumerate(inputs):
 axes[0, 0].legend(loc="upper right")
 plt.tight_layout(h_pad=2.5, w_pad=2.0)
 
-# Save directly as crisp vector PDF (or use PNG with dpi=300)
+# Save file
 plt.savefig("polarization_patterns.pdf", bbox_inches="tight")
 plt.show()
